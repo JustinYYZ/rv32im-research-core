@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="392" viewBox="0 0 1040 392" role="img" aria-labelledby="title desc">
+  <title id="title">Proxima RV32IM single-issue out-of-order core with split L1 caches</title>
+  <desc id="desc">Instructions flow from the instruction cache to fetch, decode, rename, dispatch and an eight-entry issue queue. Four execution paths share a result bus. Instructions retire in order from a sixteen-entry reorder buffer. Dashed paths show wakeup and redirect.</desc>
+  <defs>
+    <marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#335376"/></marker>
+    <marker id="back" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#08796e"/></marker>
+  </defs>
+  <rect width="1040" height="392" rx="12" fill="#f3f7fb"/>
+  <g font-family="sans-serif" fill="#142d4a">
+    <text x="26" y="36" font-weight="bold" font-size="20">Out-of-order core</text>
+    <g font-size="15">
+      <path d="M547 30h35" stroke="#335376" stroke-width="2" marker-end="url(#arr)"/>
+      <text x="592" y="35">Main paths</text>
+      <path d="M713 30h35" stroke="#08796e" stroke-dasharray="5 3" stroke-width="2" marker-end="url(#back)"/>
+      <text x="758" y="35">Feedback</text>
+      <rect x="869" y="21" width="17" height="17" rx="4" fill="#dbeafe" stroke="#5483cf"/>
+      <text x="896" y="35">L1 caches</text>
+    </g>
+    <path d="M26 54H1014" stroke="#d3dfe9"/>
+    <g stroke="#335376" stroke-width="2" fill="none" marker-end="url(#arr)">
+      <path d="M176 140H221"/><path d="M222 158H177"/>
+      <path d="M402 149H439"/><path d="M620 149H657"/>
+      <path d="M810 149H831V96H852"/>
+      <path d="M831 149V141H852"/>
+      <path d="M831 149V186H852"/>
+      <path d="M831 186V231H852"/>
+      <path d="M530 190V287"/>
+      <path d="M1014 96H1028V379H734V365"/>
+      <path d="M658 326H621"/>
+      <path d="M440 326H403"/>
+      <path d="M923 254V287"/><path d="M945 288V255"/>
+    </g>
+    <path d="M1014 141H1028M1014 186H1028M1014 231H1028" stroke="#335376" stroke-width="2"/>
+    <g fill="#335376">
+      <circle cx="831" cy="141" r="3"/><circle cx="831" cy="186" r="3"/>
+      <circle cx="1028" cy="141" r="3"/><circle cx="1028" cy="186" r="3"/><circle cx="1028" cy="231" r="3"/>
+    </g>
+    <g fill="none" stroke="#08796e" stroke-dasharray="6 4" stroke-width="2" marker-end="url(#back)">
+      <path d="M734 288V191"/>
+      <path d="M222 326H101V228H277V191"/>
+    </g>
+    <g font-size="15">
+      <text x="542" y="245" fill="#335376">Allocate</text>
+      <text x="746" y="245" fill="#08796e">Wakeup</text>
+      <text x="115" y="252" fill="#08796e">Redirect</text>
+    </g>
+    <g fill="#fff" stroke="#9fb5cb" stroke-width="1.4">
+      <rect x="222" y="108" width="180" height="82" rx="8"/>
+      <rect x="440" y="108" width="180" height="82" rx="8"/>
+      <rect x="658" y="108" width="152" height="82" rx="8"/>
+      <rect x="658" y="288" width="152" height="76" rx="8"/>
+      <rect x="440" y="288" width="180" height="76" rx="8"/>
+      <rect x="222" y="288" width="180" height="76" rx="8"/>
+    </g>
+    <g fill="#dbeafe" stroke="#5483cf" stroke-width="1.4">
+      <rect x="26" y="108" width="150" height="82" rx="8"/>
+      <rect x="853" y="288" width="161" height="76" rx="8"/>
+    </g>
+    <g text-anchor="middle">
+      <g font-size="17" font-weight="bold">
+        <text x="101" y="143">I-cache</text>
+        <text x="312" y="143">Fetch / Decode</text>
+        <text x="530" y="143">Rename</text>
+        <text x="734" y="143">Issue queue</text>
+        <text x="934" y="321">D-cache</text>
+        <text x="734" y="321">Result bus</text>
+        <text x="530" y="321">Reorder buffer</text>
+        <text x="312" y="321">Commit</text>
+      </g>
+      <g font-size="15" fill="#3d5976">
+        <text x="101" y="169">32 KiB</text>
+        <text x="312" y="169">8-entry queue</text>
+        <text x="530" y="169">Single dispatch</text>
+        <text x="734" y="169">8 entries</text>
+        <text x="934" y="346">32 KiB</text>
+        <text x="734" y="346">Round-robin</text>
+        <text x="530" y="346">16 entries</text>
+        <text x="312" y="346">In order</text>
+      </g>
+      <rect x="853" y="74" width="161" height="180" fill="#173754" rx="8"/>
+      <path d="M867 119H1000 M867 164H1000 M867 209H1000" stroke="#426382"/>
+      <g font-size="16" fill="#ffffff" font-weight="bold">
+        <text x="934" y="102">ALU / Branch</text>
+        <text x="934" y="147">Multiply</text>
+        <text x="934" y="192">Divide</text>
+        <text x="934" y="237">Load / Store</text>
+      </g>
+    </g>
+  </g>
+</svg>

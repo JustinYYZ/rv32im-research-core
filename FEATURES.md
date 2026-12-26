@@ -1,6 +1,6 @@
 # Feature Inventory / 功能清单
 
-[English](#english) | [中文](#中文) · [Project overview / 项目概览](README.md)
+[English](#english) | [中文](#中文) · [Project overview](README.md) | [项目概览](README.zh-CN.md)
 
 ## English
 
@@ -97,7 +97,7 @@ Run `make <target>` with tools on PATH. Add `BUILD_DIR=/tmp/rv32-test` to keep o
 | Pipeline | `check-pipeline` |
 | Internal differential | `test-core-differential`, `test-ooo-differential`, `test-ooo-l1-differential` |
 | Cache units and wrappers | `test-icache`, `test-dcache`, `test-pipeline-l1`, `test-ooo-l1` |
-| OoO frontend | `test-fetch-queue`, `test-ooo-frontend` |
+| OoO frontend | `test-fetch-queue`, `test-ooo-frontend`, `test-ooo-fetch-stream` |
 | Rename/physical registers | `test-phys-regfile`, `test-rename-map`, `test-free-list`, `test-rename-dispatch` |
 | Issue queue | `test-issue-queue` |
 | ROB storage/completion/retirement | `test-rob`, `test-rob-storage`, `test-rob-completion`, `test-rob-retirement` |
@@ -232,7 +232,7 @@ Core-level RV32M 定向程序使用 MUL 和 DIV 检查集成行为；decoder 测
 | 流水线 | `check-pipeline` |
 | 内部差分 | `test-core-differential`, `test-ooo-differential`, `test-ooo-l1-differential` |
 | Cache 单元与集成顶层 | `test-icache`, `test-dcache`, `test-pipeline-l1`, `test-ooo-l1` |
-| OoO 前端 | `test-fetch-queue`, `test-ooo-frontend` |
+| OoO 前端 | `test-fetch-queue`, `test-ooo-frontend`, `test-ooo-fetch-stream` |
 | 重命名／物理寄存器 | `test-phys-regfile`, `test-rename-map`, `test-free-list`, `test-rename-dispatch` |
 | 发射队列 | `test-issue-queue` |
 | ROB 存储／完成／退休 | `test-rob`, `test-rob-storage`, `test-rob-completion`, `test-rob-retirement` |

@@ -6,7 +6,9 @@ independently.
 
 ## Project entry points
 
-- [Project overview](../README.md): architecture, measured baseline, scope, and quick start.
+- [Proxima RV32IM](../README.md) introduces the cores, architecture and measured results.
+- [Technical manual](manual.md) covers setup, test commands and implementation limits.
+- [Where does the third cycle go?](notes/fetch-interval.md) measures fetch throughput on consecutive L1 hits.
 - [Feature inventory](../FEATURES.md): implemented components, verification coverage, and focused commands.
 
 ## Design
@@ -46,8 +48,10 @@ Curated, reproducible summaries may be added directly under `docs/results/`.
 
 ## 项目入口
 
-- [项目概览](../README.md)：架构、实测基线、范围和快速运行。
-- [功能清单](../FEATURES.md)：已实现组件、验证覆盖和分项命令。
+- [Proxima RV32IM](../README.zh-CN.md) 介绍三种核心、微架构与实测结果。
+- [技术手册](manual.zh-CN.md) 介绍环境搭建、测试命令和实现范围。
+- [第三拍用在了哪里？](notes/fetch-interval.zh-CN.md) 测量连续命中 L1 时的取指吞吐率。
+- [功能清单](../FEATURES.md#中文) 列出已实现组件、验证覆盖和分项命令。
 
 ## 设计说明
 
