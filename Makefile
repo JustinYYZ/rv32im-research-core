@@ -592,6 +592,11 @@ ICACHE_SRCS := \
 	rtl/cache/rv32_icache.sv \
 	tb/cache/rv32_icache_tb.sv
 
+OOO_FETCH_STREAM_TEST := $(BUILD_DIR)/rv32_ooo_fetch_stream_tb
+OOO_FETCH_STREAM_SRCS := $(filter-out tb/%,$(OOO_FRONTEND_SRCS) $(ICACHE_SRCS)) \
+	tb/model/rv32_simple_memory.sv \
+	tb/cache/rv32_ooo_fetch_stream_tb.sv
+
 PIPELINE_L1_COMPILE := $(BUILD_DIR)/rv32_pipeline_l1_tb
 PIPELINE_L1_SRCS := \
 	rtl/pkg/rv32_pkg.sv \
@@ -632,10 +637,11 @@ DCACHE_SRCS := \
 .PHONY: compile-pipeline-core compile-pipeline-hazard compile-pipeline-forwarding compile-pipeline-control-flow compile-pipeline-memory compile-pipeline-muldiv compile-pipeline-trap test-pipeline-core test-pipeline-hazard test-pipeline-forwarding test-pipeline-control-flow test-pipeline-memory test-pipeline-muldiv test-pipeline-trap check-pipeline
 .PHONY: compile-core-differential test-core-differential compile-ooo-differential test-ooo-differential compile-ooo-l1-differential test-ooo-l1-differential
 .PHONY: compile-icache test-icache compile-pipeline-l1 test-pipeline-l1
+.PHONY: compile-ooo-fetch-stream test-ooo-fetch-stream
 .PHONY: compile-dcache test-dcache
 .PHONY: compile-ooo-integer test-ooo-integer compile-ooo-core test-ooo-core test-ooo-memory compile-ooo-l1 test-ooo-l1 compile-ooo-benchmark test-ooo-benchmark
 
-test: test-alu test-regfile test-fetch-queue test-ooo-frontend test-rename-dispatch test-ooo-execute test-cdb-arbiter test-ooo-multiplier test-ooo-divider test-ooo-lsu test-ooo-rv32m test-ooo-integer test-ooo-core test-ooo-memory test-ooo-l1 test-phys-regfile test-rename-map test-free-list test-issue-queue test-rob test-rob-storage test-rob-completion test-rob-retirement test-imm-gen test-decoder test-branch-unit test-lsu test-multiplier test-divider \
+test: test-alu test-regfile test-fetch-queue test-ooo-frontend test-ooo-fetch-stream test-rename-dispatch test-ooo-execute test-cdb-arbiter test-ooo-multiplier test-ooo-divider test-ooo-lsu test-ooo-rv32m test-ooo-integer test-ooo-core test-ooo-memory test-ooo-l1 test-phys-regfile test-rename-map test-free-list test-issue-queue test-rob test-rob-storage test-rob-completion test-rob-retirement test-imm-gen test-decoder test-branch-unit test-lsu test-multiplier test-divider \
 	test-reference-core test-reference-core-trap test-reference-core-reset-pc check-pipeline test-core-differential test-ooo-differential test-ooo-l1-differential test-icache test-pipeline-l1 test-dcache
 
 test-alu: $(ALU_TEST)
@@ -1156,6 +1162,16 @@ $(ICACHE_COMPILE): $(ICACHE_SRCS)
 	bash -c '$(ENV_SETUP) \
 		$(IVERILOG) -g2012 -Wall -s rv32_icache_tb -o $@ $(ICACHE_SRCS)'
 
+compile-ooo-fetch-stream: $(OOO_FETCH_STREAM_TEST)
+
+test-ooo-fetch-stream: $(OOO_FETCH_STREAM_TEST)
+	bash -c '$(ENV_SETUP) $(VVP) $<'
+
+$(OOO_FETCH_STREAM_TEST): $(OOO_FETCH_STREAM_SRCS)
+	mkdir -p $(BUILD_DIR)
+	bash -c '$(ENV_SETUP) \
+		$(IVERILOG) -g2012 -Wall -s rv32_ooo_fetch_stream_tb -o $@ $(OOO_FETCH_STREAM_SRCS)'
+
 compile-pipeline-l1: $(PIPELINE_L1_COMPILE)
 
 test-pipeline-l1: $(PIPELINE_L1_COMPILE)
@@ -1184,6 +1200,7 @@ tools:
 		printf "yosys:     " && command -v $(YOSYS)'
 
 clean:
+	rm -f $(OOO_FETCH_STREAM_TEST)
 	rm -f $(FETCH_QUEUE_TEST) $(OOO_FRONTEND_TEST) $(RENAME_DISPATCH_TEST) $(OOO_ISSUE_STAGE_TEST) $(OOO_COMPLETION_BUFFER_TEST) $(CDB_ARBITER_TEST) $(OOO_MULTIPLIER_TEST) $(OOO_DIVIDER_TEST) $(OOO_LSU_TEST) $(OOO_RV32M_TEST) $(OOO_INTEGER_TEST) $(OOO_CORE_TEST) $(OOO_MEMORY_TEST) $(OOO_L1_TEST) $(OOO_BENCHMARK_TEST) $(ISSUE_QUEUE_TEST)
 	rm -f $(ALU_TEST) $(REGFILE_TEST) $(PHYS_REGFILE_TEST) $(RENAME_MAP_TEST) $(FREE_LIST_TEST) $(ROB_TEST) $(ROB_STORAGE_TEST) $(ROB_COMPLETION_TEST) $(ROB_RETIREMENT_TEST) $(IMM_GEN_TEST) $(DECODER_TEST) \
 		$(BRANCH_UNIT_TEST) $(HAZARD_UNIT_TEST) $(FORWARDING_UNIT_TEST) $(LSU_TEST) $(MULTIPLIER_TEST) $(DIVIDER_TEST) $(REFERENCE_CORE_TEST) $(REFERENCE_CORE_TRAP_TEST) $(REFERENCE_CORE_RESET_PC_TEST) $(PIPELINE_CORE_COMPILE) $(PIPELINE_HAZARD_COMPILE) $(PIPELINE_FORWARDING_COMPILE) $(PIPELINE_CONTROL_FLOW_COMPILE) $(PIPELINE_MEMORY_COMPILE) $(PIPELINE_MULDIV_COMPILE) $(PIPELINE_TRAP_COMPILE) $(CORE_DIFFERENTIAL_COMPILE) $(OOO_DIFFERENTIAL_COMPILE) $(OOO_L1_DIFFERENTIAL_COMPILE) $(ICACHE_COMPILE) $(PIPELINE_L1_COMPILE) $(DCACHE_COMPILE)
